@@ -1,0 +1,39 @@
+{
+    "formatVersion": 1,
+    "id": "solfege",
+    "name": "Solfège",
+    "version": "1.0.0",
+    "on": {
+        "number": {
+            "selection": "byNumber",
+            "articulation": "single",
+            "instrument": "sine",
+            "notes": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"],
+            "durationMs": 280,
+            "attackMs": 9,
+            "releaseMs": 40,
+            "gainDb": -6
+        },
+        "zero": {
+            "selection": "fixed",
+            "articulation": "chord",
+            "instrument": "keyboard",
+            "notes": ["C4", "E4", "G4"],
+            "durationMs": 1500,
+            "attackMs": 12,
+            "releaseMs": 380,
+            "gainDb": -6
+        },
+        "chord": {
+            "selection": "fixed",
+            "articulation": "arpeggio",
+            "instrument": "keyboard",
+            "notes": ["C4", "E4", "G4", "C5"],
+            "intervalMs": 75,
+            "durationMs": 470,
+            "attackMs": 6,
+            "releaseMs": 150,
+            "gainDb": -7
+        }
+    }
+}

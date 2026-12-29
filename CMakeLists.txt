@@ -1,0 +1,36 @@
+# This directory is built by Minecrash, which supplies the plugin API and install paths.
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    message(FATAL_ERROR "Build EXT from the Minecrash checkout with 'cmake --preset packages'.")
+endif()
+
+# Theme packs stay outside the executable and can be installed independently.
+function(minecrash_add_theme directory)
+    set(configs ${CMAKE_CONFIGURATION_TYPES})
+    if(NOT configs)
+        set(configs ".")
+    endif()
+
+    set(files theme.json ${ARGN})
+    foreach(file IN LISTS files)
+        set(source "${CMAKE_CURRENT_SOURCE_DIR}/${directory}/${file}")
+        foreach(config IN LISTS configs)
+            set(output "${PROJECT_BINARY_DIR}/${config}")
+            if(APPLE)
+                string(APPEND output "/minecrash-ext")
+            endif()
+            configure_file("${source}" "${output}/${directory}/${file}" COPYONLY)
+        endforeach()
+        install(FILES "${source}" DESTINATION "${ext_data_dir}/${directory}" COMPONENT Ext)
+    endforeach()
+endfunction()
+
+if(MINECRASH_BUILD_AUDIO)
+    add_subdirectory(plugins/audio)
+    add_dependencies(minesweeper minecrash_audio)
+    minecrash_add_theme(music/solfege)
+endif()
+if(MINECRASH_BUILD_CHRISTMAS)
+    minecrash_add_theme(themes/christmas
+        santa.png surprise.png won.png lost.png tree.png cane.png gift.png)
+    minecrash_add_theme(music/christmas)
+endif()
